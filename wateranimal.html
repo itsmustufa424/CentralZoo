@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Animals - Zoo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #2b3d50;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-sizing: border-box;
+      height: 100px;
+
+    }
+
+    body {
+      margin-top: 96px;
+    }
+
+    .logo {
+      position: relative;
+      display: inline-block;
+    }
+
+    .scratch {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 101px;
+      width: 102px;
+      transform: translate(-50%, -50%);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .logo h2 {
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    .logo h2 {
+      font-family: 'Arial', sans-serif;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0;
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo-c {
+      color: #FFD700;
+      font-family: "Dancing Script", cursive;
+      font-size: 32px;
+    }
+
+    .logo-ent {
+      color: white;
+      font-family: 'Arial', sans-serif;
+      font-size: 30px;
+    }
+
+    .logo-zoo {
+      display: inline-block;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .logo-zoo .z {
+      color: white;
+    }
+
+    .logo-zoo .o1,
+    .logo-zoo .o2 {
+      color: #FFD700;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0px;
+      background: #f9f9f9;
+    }
+
+    img {
+      max-width: 500px;
+      border-radius: 10px;
+      margin-top: px;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: black;
+      margin-top: 20px;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 20px auto;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .animal {
+      margin-top: 150px;
+      margin-bottom: 50px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: black;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .back:hover {
+      background: #cc6600;
+    }
+        .logo:hover{
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" onclick="handleHome()"><img src="images/Scratch.png" class="scratch">
+      <h2>
+        <span class="logo-c">C</span><span class="logo-ent">ENTRAL</span>
+        <span class="logo-zoo">
+          <span class="z">Z</span><span class="o1">O</span><span class="o2">O</span>
+        </span>
+      </h2>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#animals">Animals</a>
+      <a href="#gallery">Gallery</a>
+      <a href="booking.html">Booking</a>
+      <a href="timings.html">Timings</a>
+      <a href="#about">About Us</a>
+    </nav>
+  </header>
+  <div class="animal">
+    <img src="images/dolphin.jpg" alt="Dolphin">
+    <h1>DOLPHIN</h1>
+    <p>
+      Dolphins are intelligent marine mammals known for their playful behavior and communication skills.
+      They live in groups called pods and use echolocation to find food.
+      Dolphins feed mainly on fish and squid.
+      They symbolize joy, intelligence, and friendship in the ocean world.
+    </p>
+  </div>
+  <div class="animal">
+    <img src="images/Fish.jpg" alt="Fish">
+    <h1>SHARK</h1>
+    <p>
+      Sharks are powerful predators of the sea, with sharp teeth and excellent senses.
+      They have existed for millions of years, making them one of the oldest species.
+      Sharks play an important role in maintaining the balance of marine ecosystems.
+      They symbolize strength and survival.
+    </p>
+  </div>
+  <div class="animal">
+    <img src="images/Crocodile.jpg" alt="crocodile">
+    <h1>WHALE</h1>
+    <p>
+      Whales are the largest animals on Earth, known for their songs and migrations.
+      They feed mainly on plankton and small fish.
+      Whales are gentle giants that live in oceans worldwide.
+      They symbolize peace, wisdom, and the mysteries of the deep sea.
+    </p>
+  </div>
+  <div class="animal">
+    <img src="images/turtle.jpg" alt="Turtle">
+    <h1>TURTLE</h1>
+    <p>
+      Sea turtles are ancient reptiles that spend most of their lives in the ocean.
+      They are known for their long migrations and strong shells.
+      Turtles feed on sea grass, jellyfish, and algae.
+      They symbolize patience, endurance, and longevity.
+    </p>
+  </div>
+
+  <a href="home.html" class="back">⬅ Back to Home</a>
+  <script>
+    function handleHome() {
+      window.location.href = "home.html"
+    }
+  </script>
+</body>
+
+</html>

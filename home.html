@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CENTRAL Zoo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #2b3d50;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-sizing: border-box;
+      height: 100px;
+
+    }
+
+    body {
+      margin-top: 96px;
+    }
+
+    .logo {
+      position: relative;
+      display: inline-block;
+    }
+
+    .scratch {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 101px;
+      width: 102px;
+      transform: translate(-50%, -50%);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .logo h2 {
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    .logo h2 {
+      font-family: 'Arial', sans-serif;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0;
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo-c {
+      color: #FFD700;
+      font-family: "Dancing Script", cursive;
+      font-size: 32px;
+    }
+
+    .logo-ent {
+      color: white;
+      font-family: 'Arial', sans-serif;
+      font-size: 30px;
+    }
+
+    .logo-zoo {
+      display: inline-block;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .logo-zoo .z {
+      color: white;
+    }
+
+    .logo-zoo .o1,
+    .logo-zoo .o2 {
+      color: #FFD700;
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 80px;
+      height: 120vh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .slideshow-container {
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+    }
+
+    .slide-text h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    .slide-text .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ff9800;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .slide-text .btn:hover {
+      background: #e68900;
+    }
+
+    .fade {
+      animation-name: fadeEffect;
+      animation-duration: 1s;
+    }
+
+    @keyframes fadeEffect {
+      from {
+        opacity: 0.4;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ff9800;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #e68900;
+    }
+
+    section {
+      padding: 50px;
+      text-align: center;
+    }
+
+    .animal-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .animal-gallery .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      width: 220px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .animal-gallery .card:hover {
+      transform: scale(1.05);
+    }
+
+    .animal-gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      color: #2c3e50;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+      padding: 0 10px 10px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+
+    .modal-content {
+      margin-top: 50px;
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .prev,
+    .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      font-size: 40px;
+      color: white;
+      padding: 10px;
+      user-select: none;
+    }
+
+    .prev {
+      left: 10%;
+    }
+
+    .next {
+      right: 10%;
+    }
+
+    .animal-gallery .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      text-align: center;
+      width: 220px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+
+    .animal-gallery .card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      background: black;
+      color: white;
+    }
+
+    #darkModeToggle {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    #darkModeToggle:hover {
+      background: #e67e22;
+    }
+
+    body.dark-mode {
+      background-color: #121212;
+      color: #f1f1f1;
+    }
+
+    body.dark-mode header {
+      background-color: #1f1f1f;
+    }
+
+    body.dark-mode .card {
+      background-color: #1e1e1e;
+      color: #f1f1f1;
+      border: 1px solid #444;
+    }
+
+    body.dark-mode footer {
+      background-color: #1f1f1f;
+    }
+
+    .about-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 50px;
+      background: linear-gradient(135deg, #f9f9f9, #eaf2f8);
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-text {
+      flex: 1;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #2c3e50;
+    }
+
+    .about-text h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: black;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+    }
+
+    .about-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .about-image img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .about-image img:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .gallery-container img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-container img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .animal-gallery .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      width: 220px;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .animal-gallery .card:hover {
+      background: black;
+      color: white;
+    }
+
+    .footer {
+      background: #2b3d50;
+      color: white;
+      padding: 10px 60px;
+    }
+
+    .social-icons {
+      margin: 0 45px;
+      margin-left: 20px;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    .social-icons a {
+      margin: 0 10px;
+      color: white;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ff9800;
+      transform: scale(1.2);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-left a {
+      margin-right: 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer-left a:hover {
+      color: #ff9800;
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+        .logo:hover{
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" onclick="handleHome()"><img src="images/Scratch.png" class="scratch">
+      <h2>
+        <span class="logo-c">C</span><span class="logo-ent">ENTRAL</span>
+        <span class="logo-zoo">
+          <span class="z">Z</span><span class="o1">O</span><span class="o2">O</span>
+        </span>
+      </h2>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#animals">Animals</a>
+      <a href="#gallery">Gallery</a>
+      <a href="booking.html">Booking</a>
+      <a href="timings.html">Timings</a>
+      <a href="#about">About Us</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="slideshow-container">
+      <div class="slide fade">
+        <img src="images/Elephants1.jpg" alt="Slide 1">
+        <div class="slide-text">
+          <h1>Welcome to CENTRAL Zoo</h1>
+          <a href="Explore.html" class="btn">Explore Now</a>
+        </div>
+      </div>
+      <div class="slide fade">
+        <img src="images/backround.png" alt="Slide 2">
+        <div class="slide-text">
+          <h1>Discover Our Wildlife</h1>
+          <a href="#animals" class="btn">Explore Now</a>
+        </div>
+      </div>
+      <div class="slide fade">
+        <img src="images/Zebra1.jpg" alt="Slide 3">
+        <div class="slide-text">
+          <h1>Learn & Enjoy</h1>
+          <a href="#animals" class="btn">Explore Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="animals">
+    <h2>Our Animals</h2>
+    <div class="animal-gallery">
+      <a href="mammals.html" class="card">
+        <img src="images/lion.jpg" alt="Mammals">
+        <h3>Mammals</h3>
+        <p>Lion, Elephant, Zebra, Giraffe</p>
+      </a>
+      <a href="birds.html" class="card">
+        <img src="images/parrot.jpg" alt="Birds">
+        <h3>Birds</h3>
+        <p>Parrot, Peacock, Eagle, Owl</p>
+      </a>
+      <a href="wateranimal.html" class="card">
+        <img src="images/dolphin.jpg" alt="Water Animals">
+        <h3>Water Animals</h3>
+        <p>Dolphin, Crocodile, Turtle, Fish</p>
+      </a>
+    </div>
+  </section>
+
+  <div id="animalModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <span class="prev" onclick="changeImage(-1)">&#10094;</span>
+    <span class="next" onclick="changeImage(1)">&#10095;</span>
+    <img id="modalImage" class="modal-content" onclick="toggleFullScreen()">
+  </div>
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery-container">
+      <img src="images/Jaguar.jpg" onclick="openGallery(this.src)">
+      <img src="images/horse.jpg" onclick="openGallery(this.src)">
+      <img src="images/Panther.jpg" onclick="openGallery(this.src)">
+      <img src="images/Rhinoceros.jpg" onclick="openGallery(this.src)">
+      <img src="images/Kitten.jpg" onclick="openGallery(this.src)">
+      <img src="images/monkey.jpg" onclick="openGallery(this.src)">
+      <img src="images/Owl.jpg" onclick="openGallery(this.src)">
+      <img src="images/zebra.jpg" onclick="openGallery(this.src)">
+      <img src="images/Turtle.jpg" onclick="openGallery(this.src)">
+      <img src="images/Fish.jpg" onclick="openGallery(this.src)">
+    </div>
+  </section>
+
+
+  <section id="about">
+    <div class="about-container">
+      <div class="about-text">
+        <h2>About Us</h2>
+        <p>
+          Established in <strong>1980</strong> with just 10 acres of land,
+          <strong>CENTRAL Zoo</strong> has grown into one of the largest zoos in town,
+          now spanning <strong>33 acres</strong>. In the year 2000, the zoo expanded
+          to provide more spacious and secure habitats for a wide variety of animals.
+        </p>
+        <p>
+          Our mission is to ensure the welfare of animals while maintaining
+          <strong>human safety</strong> at the highest level. We provide proper
+          food supply, medical care, and regular checkups for all species.
+          From exotic birds to aquatic life, CENTRAL Zoo is a place where
+          nature and conservation meet.
+        </p>
+        <p>
+          With engaging <strong>safari experiences</strong>, educational events,
+          and a vibrant gallery of wildlife, CENTRAL Zoo is not just a place
+          to visit — it’s a journey into the heart of nature.
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="images/About us.png" alt="Central Zoo">
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://x.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+    <div class="footer-content">
+
+      <div class="footer-left">
+        <a href="contact.html">Contact</a>
+        <a href="privacyandpolicy.html">Privacy Policy</a>
+        <a href="termsandcondition.html">Terms & Conditions</a>
+      </div>
+
+      <div class="footer-right">
+        <p>&copy; 2026 CENTRAL Zoo | Designed by Umer/Mustufa/Huda/Saif</p>
+      </div>
+
+    </div>
+
+  </footer>
+  <script>
+    const handlego = () => {
+      const url = "https://maps.app.goo.gl/9UwEfpbXSWYgGmEt7";
+      window.location.href = url;
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <!-- <button id="darkModeToggle">🌙 Dark Mode</button> -->
+
+  <script>
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function openModal(category) {
+      if (category === 'mammals') {
+        currentImages = ['images/lion.jpg', 'images/elephant.jpg', 'images/zebra.jpg', 'images/giraffe.jpg'];
+      } else if (category === 'birds') {
+        currentImages = ['images/parrot.jpg', 'images/peacock.jpg', 'images/eagle.jpg', 'images/owl.jpg'];
+      } else if (category === 'water') {
+        currentImages = ['images/dolphin.jpg', 'images/crocodile.jpg', 'images/turtle.jpg', 'images/fish.jpg'];
+      }
+      currentIndex = 0;
+      document.getElementById("animalModal").style.display = "block";
+      document.getElementById("modalImage").src = currentImages[currentIndex];
+    }
+
+    function closeModal() {
+      document.getElementById("animalModal").style.display = "none";
+    }
+
+    function changeImage(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = currentImages.length - 1;
+      if (currentIndex >= currentImages.length) currentIndex = 0;
+      document.getElementById("modalImage").src = currentImages[currentIndex];
+    }
+
+    function toggleFullScreen() {
+      let img = document.getElementById("modalImage");
+      if (img.style.maxWidth === "100%") {
+        img.style.maxWidth = "90%";
+        img.style.maxHeight = "90%";
+        img.style.cursor = "zoom-in";
+      } else {
+        img.style.maxWidth = "100%";
+        img.style.maxHeight = "100%";
+        img.style.cursor = "zoom-out";
+      }
+    }
+  </script>
+  <script>
+    document.getElementById("darkModeToggle").addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        this.textContent = "☀️ Light Mode";
+      } else {
+        this.textContent = "🌙 Dark Mode";
+      }
+    });
+  </script>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let slides = document.getElementsByClassName("slide");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1 }
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 4000);
+    }
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const images = document.querySelectorAll(".gallery-container img");
+      let currentIndex = 0;
+
+      images.forEach((img, index) => {
+        img.addEventListener("click", function () {
+
+          currentIndex = index;
+
+          const modal = document.createElement("div");
+          modal.style.position = "fixed";
+          modal.style.top = "0";
+          modal.style.left = "0";
+          modal.style.width = "100%";
+          modal.style.height = "100%";
+          modal.style.background = "rgba(0,0,0,0.9)";
+          modal.style.display = "flex";
+          modal.style.alignItems = "center";
+          modal.style.justifyContent = "center";
+          modal.style.zIndex = "9999";
+
+          const modalImg = document.createElement("img");
+          modalImg.src = images[currentIndex].src;
+          modalImg.style.maxWidth = "90%";
+          modalImg.style.maxHeight = "90%";
+          modalImg.style.borderRadius = "10px";
+
+          const closeBtn = document.createElement("span");
+          closeBtn.innerHTML = "×";
+          closeBtn.style.position = "absolute";
+          closeBtn.style.top = "20px";
+          closeBtn.style.right = "30px";
+          closeBtn.style.fontSize = "45px";
+          closeBtn.style.color = "white";
+          closeBtn.style.cursor = "pointer";
+
+          closeBtn.onclick = function () {
+            modal.remove();
+          };
+
+          const prevBtn = document.createElement("span");
+          prevBtn.innerHTML = "❮";
+          prevBtn.style.position = "absolute";
+          prevBtn.style.left = "20px";
+          prevBtn.style.top = "50%";
+          prevBtn.style.transform = "translateY(-50%)";
+          prevBtn.style.fontSize = "50px";
+          prevBtn.style.color = "white";
+          prevBtn.style.cursor = "pointer";
+
+          prevBtn.onclick = function () {
+            currentIndex--;
+            if (currentIndex < 0) currentIndex = images.length - 1;
+            modalImg.src = images[currentIndex].src;
+          };
+
+          const nextBtn = document.createElement("span");
+          nextBtn.innerHTML = "❯";
+          nextBtn.style.position = "absolute";
+          nextBtn.style.right = "20px";
+          nextBtn.style.top = "50%";
+          nextBtn.style.transform = "translateY(-50%)";
+          nextBtn.style.fontSize = "50px";
+          nextBtn.style.color = "white";
+          nextBtn.style.cursor = "pointer";
+
+          nextBtn.onclick = function () {
+            currentIndex++;
+            if (currentIndex >= images.length) currentIndex = 0;
+            modalImg.src = images[currentIndex].src;
+          };
+
+          modal.appendChild(modalImg);
+          modal.appendChild(closeBtn);
+          modal.appendChild(prevBtn);
+          modal.appendChild(nextBtn);
+
+          document.body.appendChild(modal);
+
+        });
+      });
+
+    });
+  </script>
+  <script>
+    function handleHome(){
+      window.location.href="home.html"
+    }
+  </script>
+</body>
+
+</html>

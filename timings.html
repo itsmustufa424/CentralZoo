@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Timings</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background-color: #2b3d50;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-sizing: border-box;
+            height: 100px;
+
+        }
+
+        body {
+            margin-top: 96px;
+        }
+
+        .logo {
+            position: relative;
+            display: inline-block;
+        }
+
+        .scratch {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            height: 101px;
+            width: 102px;
+            transform: translate(-50%, -50%);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .logo h2 {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff9800;
+        }
+
+        .logo h2 {
+            font-family: 'Arial', sans-serif;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-c {
+            color: #FFD700;
+            font-family: "Dancing Script", cursive;
+            font-size: 32px;
+        }
+
+        .logo-ent {
+            color: white;
+            font-family: 'Arial', sans-serif;
+            font-size: 30px;
+        }
+
+        .logo-zoo {
+            display: inline-block;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo-zoo .z {
+            color: white;
+        }
+
+        .logo-zoo .o1,
+        .logo-zoo .o2 {
+            color: #FFD700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('images/backround.png') no-repeat center/cover;
+            color: rgb(0, 0, 0);
+        }
+
+        .container {
+            background-color: rgba(232, 232, 232, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 15px;
+            margin: 130px auto 60px auto;
+            padding: 40px;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .container h1 {
+            margin-bottom: 20px;
+            font-weight: normal;
+            font-size: 2.5em;
+            text-align: center;
+            color: #000000;
+        }
+
+        .status {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .open {
+            color: #0fa314;
+        }
+
+        .closed {
+            color: #4f4e4e;
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+
+        th {
+            background: #d2cdc4;
+            padding: 12px;
+            color: black;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #555;
+            font-size: 16px;
+        }
+
+        tr:hover {
+            background: rgba(255, 152, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .contact-box {
+            display: inline-block;
+            width: 250px;
+            padding: 20px;
+            margin: 20px;
+            margin-top: 50px;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-radius: 10px;
+            background-color: #2b3d50;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            transition: transform 0.2s, background-color 0.3s;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .contact-box:hover {
+            transform: scale(1.05);
+            background-color: #ff9800;
+        }
+
+        .footer {
+            background: #2b3d50;
+            color: white;
+            padding: 10px 60px;
+        }
+
+        .social-icons {
+            margin: 0 45px;
+            margin-left: 20px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-icons a {
+            margin: 0 10px;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff9800;
+            transform: scale(1.2);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-left a {
+            margin-right: 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-left a:hover {
+            color: #ff9800;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+            .logo:hover{
+      cursor: pointer;
+    }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo" onclick="handleHome()"><img src="images/Scratch.png" class="scratch">
+            <h2>
+                <span class="logo-c">C</span><span class="logo-ent">ENTRAL</span>
+                <span class="logo-zoo">
+                    <span class="z">Z</span><span class="o1">O</span><span class="o2">O</span>
+                </span>
+            </h2>
+        </div>
+        <nav>
+            <a href="home.html#home">Home</a>
+            <a href="home.html#animals">Animals</a>
+            <a href="home.html#gallery">Gallery</a>
+            <a href="booking.html">Booking</a>
+            <a href="timings.html">Timings</a>
+            <a href="home.html#about">About Us</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>🕛 Opening Hours</h1>
+        <div id="status" class="status">Checking...</div>
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>Opening</th>
+                <th>Closing</th>
+            </tr>
+
+            <tr>
+                <td>Sunday</td>
+                <td>9:00 AM</td>
+                <td>6:00 PM</td>
+            </tr>
+            <tr>
+                <td>Monday</td>
+                <td>9:00 AM</td>
+                <td>6:00 PM</td>
+            </tr>
+            <tr>
+                <td>Tuesday</td>
+                <td>9:00 AM</td>
+                <td>6:00 PM</td>
+            </tr>
+            <tr>
+                <td>Wednesday</td>
+                <td>9:00 AM</td>
+                <td>6:00 PM</td>
+            </tr>
+            <tr>
+                <td>Thursday</td>
+                <td>9:00 AM</td>
+                <td>6:00 PM</td>
+            </tr>
+            <tr>
+                <td>Friday</td>
+                <td>2:00 PM</td>
+                <td>8:00 PM</td>
+            </tr>
+            <tr>
+                <td>Saturday</td>
+                <td>9:00 AM</td>
+                <td>8:00 PM</td>
+            </tr>
+        </table>
+        <div>
+            <a href="contact.html" class="contact-box">
+                📞 Contact (For Zoo Booking)
+            </a>
+            <a href="https://www.google.com/maps?q=Karachi+Pakistan" target="_blank" class="contact-box">
+                📍 Visit Us: CENTRAL Zoo, Karachi
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer">
+
+        <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+
+        <div class="footer-content">
+
+            <div class="footer-left">
+                <a href="contact.html">Contact</a>
+                <a href="privacyandpolicy.html">Privacy Policy</a>
+                <a href="termsandcondition.html">Terms & Conditions</a>
+            </div>
+
+            <div class="footer-right">
+                <p>&copy; 2026 CENTRAL Zoo | Designed by Umer/Mustufa/Huda/Saif</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        function checkStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const minutes = now.getMinutes();
+            const currentTime = hour + minutes / 60;
+
+            let openTime, closeTime;
+
+            if (day === 5) {
+                openTime = 14;
+                closeTime = 20;
+            } else if (day === 6) {
+                openTime = 9;
+                closeTime = 20;
+            } else {
+                openTime = 9;
+                closeTime = 18;
+            }
+
+            const statusDiv = document.getElementById("status");
+
+            if (currentTime >= openTime && currentTime <= closeTime) {
+                statusDiv.innerHTML = "🟢 Today Open";
+                statusDiv.classList.add("open");
+                statusDiv.classList.remove("closed");
+            } else {
+                statusDiv.innerHTML = "⚪ Today Closed";
+                statusDiv.classList.add("closed");
+                statusDiv.classList.remove("open");
+            }
+        }
+
+        checkStatus();
+    </script>
+    <script>
+    function handleHome(){
+      window.location.href="home.html"
+    }
+  </script>
+</body>
+
+</html>

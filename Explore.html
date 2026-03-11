@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore More ZOO'S</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #2b3d50;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-sizing: border-box;
+      height: 100px;
+    }
+
+    body {
+      margin-top: 96px;
+    }
+
+    .logo {
+      position: relative;
+      display: inline-block;
+    }
+
+    .scratch {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 101px;
+      width: 102px;
+      transform: translate(-50%, -50%);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .logo h2 {
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    .footer {
+      background: #2b3d50;
+      color: white;
+      padding: 10px 60px;
+    }
+
+    .social-icons {
+      margin: 0 45px;
+      margin-left: 20px;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    .social-icons a {
+      margin: 0 10px;
+      color: white;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ff9800;
+      transform: scale(1.2);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-left a {
+      margin-right: 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer-left a:hover {
+      color: #ff9800;
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+
+    .logo h2 {
+      font-family: "Arial", sans-serif;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0;
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo-c {
+      color: #ffd700;
+      font-family: "Dancing Script", cursive;
+      font-size: 32px;
+    }
+
+    .logo-ent {
+      color: white;
+      font-family: "Arial", sans-serif;
+      font-size: 30px;
+    }
+
+    .logo-zoo {
+      display: inline-block;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    a {
+      color: #4f5bd5;
+    }
+
+    .logo-zoo .z {
+      color: white;
+    }
+
+    .logo-zoo .o1,
+    .logo-zoo .o2 {
+      color: #ffd700;
+    }
+
+    img {
+      width: 100%;
+      transition: 1s;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .rounded-2:hover{
+      transform: scale(1.1);
+    }
+
+    .section1 {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .section1 p {
+      text-align: justify;
+      width: 50%;
+    }
+
+    .location:hover {
+      cursor: pointer;
+    }
+
+    .terms:hover {
+      color: #ff9800;
+      cursor: pointer;
+    }
+
+    .img {
+      display: flex;
+      margin-left: 55px;
+      margin-right: 55px;
+    }
+    .logo:hover{
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" onclick="handleHome()">
+      <img src="images/Scratch.png" class="scratch" />
+      <h2>
+        <span class="logo-c">C</span><span class="logo-ent">ENTRAL</span>
+        <span class="logo-zoo">
+          <span class="z">Z</span><span class="o1">O</span><span class="o2">O</span>
+        </span>
+      </h2>
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="home.html#animals">Animals</a>
+      <a href="home.html#gallery">Gallery</a>
+      <a href="booking.html">Booking</a>
+      <a href="timings.html">Timings</a>
+      <a href="#about">About Us</a>
+    </nav>
+  </header>
+
+  <div class="container rounded rounded-4 shadow-lg">
+    <div class="section1">
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/giraffe3.jpg" />
+      </div>
+      <p class="text- fst-italic">
+        Central Zoo is a place where people can explore the beauty and diversity of wildlife while learning about animals from different parts of the world. The zoo is designed to provide safe, comfortable habitats that resemble environments of the animals living there. Visitors can see a variety of species including mammals, birds, reptiles, and aquatic creatures, each cared for by trained staff who focus on their health and wellbeing. Central Zoo also aims to educate the public about conservation, encouraging respect and protection for wildlife and nature. Families, students, and tourists can enjoy walks, observe animals, and discover interesting facts through informational displays placed throughout the park. The zoo promotes awareness about endangered species and the importance of protecting wild habitats. By combining education, recreation, and conservation, Central Zoo becomes more than a place to see animals; it becomes a space where people connect with nature and develop appreciation for the animal kingdom.
+      </p>
+    </div>
+
+    <div class="section1">
+      <p class="text- fst-italic">
+        The Central Zoo is a wonderful place where visitors can experience the beauty and diversity of wildlife in a safe and educational environment. It is home to many fascinating animals including mammals, birds, and aquatic species from different parts of the world. Each animal lives in a carefully designed habitat that helps recreate its natural surroundings while ensuring proper care and protection. The zoo allows visitors to observe animals closely and learn about their behavior, lifestyle, and importance in nature. Families, students, and tourists often visit the zoo to enjoy a day surrounded by wildlife and to gain knowledge about animals they may never see in the wild. Educational displays and guided experiences help raise awareness about wildlife conservation and the need to protect endangered species. By visiting the Central Zoo, people not only enjoy an exciting adventure but also develop a deeper respect for animals and the natural world.
+      </p>
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/lion4.jpg" alt="" />
+      </div>
+    </div>
+    <hr />
+  </div>
+  <hr class="text-danger fw-bold" >
+  <div class="container rounded rounded-4 shadow-lg">
+    <div class="section1">
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/elephant4.jpg" alt="" />
+      </div>
+      <p class="text- fst-italic">
+        Elephants are the largest land mammals on Earth, known for their
+        intelligence, strong social bonds, and remarkable memory. They are
+        commonly found in Africa and Asia, living in savannas, forests, and
+        grasslands. Elephants have long trunks, large ears, and tusks made of
+        ivory, which help them grab food, drink water, communicate, and defend
+        themselves. Despite their massive size, they can move gracefully and
+        cover long distances in search of food and water. Elephants are highly
+        social animals, often living in family groups led by a matriarch,
+        where they care for their young and cooperate to protect each other.
+        Their communication is complex, using vocalizations, body language,
+        and even seismic signals. Although they appear gentle and calm,
+        elephants are powerful and can react quickly when threatened, making
+        them both awe-inspiring and majestic creatures of the wild. Elephants
+        are the largest land mammals on Earth, known for their intelligence,
+        strong social bonds, and remarkable memory.
+      </p>
+    </div>
+
+    <div class="section1">
+      <p class="text- fst-italic">
+        Central Zoo is not only a place for entertainment but also a center for learning and awareness about wildlife. The zoo provides visitors with the opportunity to see animals closely and understand their unique characteristics and behaviors. Each section of the zoo is carefully arranged so visitors can explore mammals, birds, and aquatic animals in an organized way. The peaceful atmosphere and natural surroundings make it a perfect place for families, students, and tourists to spend quality time together. The zoo management focuses on maintaining clean habitats and providing proper food and care for every animal. Educational boards and displays help visitors learn interesting facts about wildlife and their natural environments. Children especially enjoy observing animals and discovering how different species live and interact. By visiting Central Zoo, people develop a deeper respect for animals and nature. The zoo encourages everyone to protect wildlife and support conservation efforts for a better future.
+      </p>
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/horse3.jpg" alt="" />
+      </div>
+    </div>
+    <hr/>
+  </div>
+  <hr class="text-danger fw-bold" >
+  <div class="container rounded rounded-4 shadow-lg">
+    <div class="section1">
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/deer.jpg" alt="" />
+      </div>
+      <p class="text- fst-italic">
+        Central Zoo is carefully designed to provide both entertainment and education for visitors of all ages. The zoo is divided into different sections so guests can easily explore animals based on their categories such as mammals, birds, and aquatic species. Each enclosure is planned to resemble the animal’s natural habitat as closely as possible, helping animals live comfortably while allowing visitors to observe them in a more natural environment. The zoo also focuses on spreading awareness about wildlife protection and the importance of preserving endangered species. Visitors can learn how animals survive in the wild and why conservation efforts are necessary for the future of our planet. Informational signs placed near animal habitats provide interesting details about their diet, behavior, and origin. Central Zoo aims to create a memorable experience where people not only enjoy seeing animals but also gain valuable knowledge about wildlife and environmental responsibility.
+      </p>
+    </div>
+
+    <div class="section1">
+      <p class="text- fst-italic">
+        A visit to Central Zoo offers a relaxing and exciting escape from busy city life. Surrounded by greenery and natural landscapes, the zoo provides a peaceful environment where visitors can walk around and explore different animal exhibits. Families, school groups, and tourists often visit the zoo to enjoy the beauty of wildlife and spend quality time together. Children especially find the zoo fascinating because they can see animals they usually only read about in books or watch in documentaries. The zoo staff works hard to maintain cleanliness, safety, and proper animal care throughout the facility. Regular feeding schedules and health checkups ensure that the animals remain healthy and active. Central Zoo also encourages visitors to respect the animals by following zoo rules and maintaining a calm environment. By combining fun, education, and conservation awareness, the zoo becomes a place where learning about wildlife feels exciting and meaningful.
+      </p>
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/dolphin1.jpg" alt="" />
+      </div>
+    </div>
+  </div>
+  <hr/>
+  <div class="container rounded rounded-4 shadow-lg">
+    <div class="section1">
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/dolphin2.jpg" alt="" />
+      </div>
+      <p class="text- fst-italic">
+        Central Zoo also plays an important role in educating the community about wildlife conservation and environmental protection. Many people are unaware of the challenges animals face in the wild, including habitat loss, climate change, and illegal hunting. By visiting the zoo, people can better understand these issues and learn why protecting animals is essential for maintaining the balance of nature. The zoo regularly shares information about different species, their natural habitats, and the threats they face in the wild. This knowledge helps visitors develop a deeper appreciation for animals and encourages them to support conservation efforts. Central Zoo aims to inspire people to respect wildlife and understand their responsibility toward nature. When visitors leave the zoo, they not only carry memories of seeing amazing animals but also a stronger awareness of the importance of protecting wildlife for future generations and creating a safer world for animals everywhere.
+      </p>
+    </div>
+
+    <div class="section1">
+      <p class="text- fst-italic">
+        Central Zoo also plays an important role in educating the community about wildlife conservation and environmental protection. Many people are unaware of the challenges animals face in the wild, including habitat loss, climate change, and illegal hunting. By visiting the zoo, people can better understand these issues and learn why protecting animals is essential for maintaining the balance of nature. The zoo regularly shares information about different species, their natural habitats, and the threats they face in the wild. This knowledge helps visitors develop a deeper appreciation for animals and encourages them to support conservation efforts. Central Zoo aims to inspire people to respect wildlife and understand their responsibility toward nature. When visitors leave the zoo, they not only carry memories of seeing amazing animals but also a stronger awareness of the importance of protecting wildlife for future generations and creating a safer world for animals everywhere.
+      </p>
+      <div class="img">
+        <img class="rounded rounded-2 mt-5 shadow-lg" src="images/giraffe2.jpg" alt="" />
+      </div>
+    </div>
+    <hr />
+  </div>
+
+  <footer class="footer">
+
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://x.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+    <div class="footer-content">
+
+      <div class="footer-left">
+        <a href="contact.html">Contact</a>
+        <a href="privacyandpolicy.html">Privacy Policy</a>
+        <a href="termsandcondition.html">Terms & Conditions</a>
+      </div>
+
+      <div class="footer-right">
+        <p>&copy; 2026 CENTRAL Zoo | Designed by Umer/Mustufa/Huda/Saif</p>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script>
+    const handlego = () => {
+      const url = "https://maps.app.goo.gl/9UwEfpbXSWYgGmEt7";
+      window.location.href = url;
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script>
+    function handleHome(){
+      window.location.href="home.html"
+    }
+  </script>
+</body>
+
+</html>

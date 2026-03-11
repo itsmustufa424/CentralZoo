@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birds - Zoo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #2b3d50;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-sizing: border-box;
+      height: 100px;
+
+    }
+
+    body {
+      margin-top: 96px;
+    }
+
+    .logo {
+      position: relative;
+      display: inline-block;
+    }
+
+    .scratch {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 101px;
+      width: 102px;
+      transform: translate(-50%, -50%);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .logo h2 {
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    .logo h2 {
+      font-family: 'Arial', sans-serif;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0;
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo-c {
+      color: #FFD700;
+      font-family: "Dancing Script", cursive;
+      font-size: 32px;
+    }
+
+    .logo-ent {
+      color: white;
+      font-family: 'Arial', sans-serif;
+      font-size: 30px;
+    }
+
+    .logo-zoo {
+      display: inline-block;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .logo-zoo .z {
+      color: white;
+    }
+
+    .logo-zoo .o1,
+    .logo-zoo .o2 {
+      color: #FFD700;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0px;
+      background: #f9f9f9;
+    }
+
+    img {
+      max-width: 500px;
+      border-radius: 10px;
+      margin-top: px;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: black;
+      margin-top: 20px;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 20px auto;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .animal {
+      margin-top: 150px;
+      margin-bottom: 50px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: black;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .back:hover {
+      background: #cc6600;
+    }
+        .logo:hover{
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" onclick="handleHome()"><img src="images/Scratch.png" class="scratch">
+      <h2>
+        <span class="logo-c">C</span><span class="logo-ent">ENTRAL</span>
+        <span class="logo-zoo">
+          <span class="z">Z</span><span class="o1">O</span><span class="o2">O</span>
+        </span>
+      </h2>
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="home.html#animals">Animals</a>
+      <a href="home.html#gallery">Gallery</a>
+      <a href="booking.html">Booking</a>
+      <a href="timings.html">Timings</a>
+      <a href="home.html#about">About Us</a>
+    </nav>
+  </header>
+  <div class="animal">
+    <img src="images/parrot.jpg" alt="Parrot">
+    <h1>PARROT</h1>
+    <p>
+      Parrots are colorful birds known for their ability to mimic human speech.
+      They are highly intelligent and social, often living in flocks.
+      Parrots feed on fruits, seeds, and nuts, using their strong beaks to crack shells.
+      Their vibrant feathers make them one of the most attractive birds in the world.
+    </p>
+  </div>
+  <div class="animal">
+    <img src="images/peacock.jpg" alt="Peacock">
+    <h1>PEACOCK</h1>
+    <p>
+      Peacocks are famous for their dazzling tail feathers, which they spread out in a fan-like display.
+      They symbolize beauty and pride.
+      Peacocks are native to South Asia and are often found in forests and gardens.
+      Their calls are loud and distinctive, especially during the breeding season.
+    </p>
+  </div>
+  <div class="animal">
+    <img src="images/eagle.jpg" alt="Eagle">
+    <h1>EAGLE</h1>
+    <p>
+      Eagles are powerful birds of prey with sharp eyesight and strong talons.
+      They soar high in the sky, spotting prey from great distances.
+      Eagles are symbols of freedom and strength.
+      They build large nests called eyries, often on cliffs or tall trees.
+    </p>
+  </div>
+  <div class="animal">
+    <img src="images/owl.jpg" alt="Owl">
+    <h1>OWL</h1>
+    <p>
+      Owls are nocturnal birds known for their silent flight and haunting calls.
+      They have large eyes adapted for night vision.
+      Owls feed mainly on small mammals and insects.
+      They symbolize wisdom and mystery in many cultures.
+    </p>
+  </div>
+
+  <a href="home.html" class="back">⬅ Back to Home</a>
+  <script>
+    function handleHome() {
+      window.location.href = "home.html"
+    }
+  </script>
+</body>
+
+</html>
